@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warung Sederhana - Menu Digital</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#f97316',
+                        soft: '#f8fafc',
+                        'soft-dark': '#f1f5f9',
+                    },
+                    fontFamily: {
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8fafc;
+            color: #0f172a;
+        }
+        .food-card {
+            transition: all 0.3s ease;
+            background: white;
+        }
+        .food-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+        }
+        .btn-hover {
+            transition: all 0.3s ease;
+        }
+        .btn-hover:hover {
+            transform: scale(1.05);
+        }
+        .category-btn {
+            transition: all 0.3s ease;
+        }
+        .category-btn.active {
+            background: #f97316;
+            color: white;
+            box-shadow: 0 4px 14px rgba(249, 115, 22, 0.4);
+        }
+        /* Hero pattern */
+        .hero-pattern {
+            background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+        }
+        /* Hide scrollbar */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Line clamp */
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        /* Animation */
+        .fade-effect {
+            animation: fadeIn 0.5s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0.3; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Text colors */
+        .text-primary-dark {
+            color: #0f172a;
+        }
+        .text-secondary {
+            color: #334155;
+        }
+    </style>
+</head>
+<body class="bg-soft">
+
+    <!-- Hero Section -->
+    <div class="hero-pattern text-white py-16 md:py-20 relative overflow-hidden">
+        <!-- Decorative elements -->
+        <div class="absolute top-4 left-4 opacity-20 hidden sm:block">
+            <i class="fas fa-utensils text-6xl"></i>
+        </div>
+        <div class="absolute bottom-4 right-4 opacity-20 hidden sm:block">
+            <i class="fas fa-bowl-food text-6xl"></i>
+        </div>
+        <div class="absolute top-10 right-10 opacity-10 hidden sm:block">
+            <i class="fas fa-leaf text-4xl"></i>
+        </div>
+        <div class="absolute bottom-10 left-10 opacity-10 hidden sm:block">
+            <i class="fas fa-pepper-hot text-4xl"></i>
+        </div>
+        
+        <div class="max-w-6xl mx-auto px-4 text-center relative z-10">
+            <div class="flex items-center justify-center gap-2 mb-2">
+                <span class="w-8 h-0.5 bg-orange-300"></span>
+                <span class="text-orange-200 text-sm font-medium uppercase tracking-wider">Selalu Fresh & Halal</span>
+                <span class="w-8 h-0.5 bg-orange-300"></span>
+            </div>
+            <h1 class="font-bold text-5xl md:text-6xl mb-4 font-heading">🍚 Warung Sederhana</h1>
+            <p class="text-xl md:text-2xl text-orange-100 font-medium mb-6">Masakan Rumahan • Harga Merakyat • Enak Semua</p>
+            
+            <!-- Info badges -->
+            <div class="flex flex-wrap justify-center gap-3 md:gap-4 mt-6 md:mt-8">
+                <div class="flex items-center gap-2 bg-white/10 px-4 py-2 rounded-full backdrop-blur-sm">
+                    <i class="fas fa-clock text-sm md:text-base"></i>
+                    <span class="text-sm md:text-base">Buka 08.00 - 21.00</span>
+                </div>
+                <div class="flex items-center gap-2 bg-white/10 px-4 py-2 rounded-full backdrop-blur-sm">
+                    <i class="fas fa-location-dot text-sm md:text-base"></i>
+                    <span class="text-sm md:text-base">Jl. Makan Enak No.10</span>
+                </div>
+                <div class="flex items-center gap-2 bg-white/10 px-4 py-2 rounded-full backdrop-blur-sm">
+                    <i class="fas fa-star text-yellow-300 text-sm md:text-base"></i>
+                    <span class="text-sm md:text-base">4.9 Rating</span>
+                </div>
+            </div>
+            
+            <!-- Quick Order Buttons -->
+            <div class="flex flex-wrap justify-center gap-3 mt-8">
+                <a href="https://wa.me/6285604870214?text=Halo%20Warung%20Sederhana,%20saya%20ingin%20memesan%20makanan" 
+                   target="_blank"
+                   class="btn-hover inline-flex items-center gap-2 bg-white text-orange-600 px-6 py-3 rounded-full font-bold shadow-lg hover:shadow-xl">
+                    <i class="fab fa-whatsapp text-xl"></i>
+                    <span>Pesan via WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Kategori Menu -->
+    <div class="max-w-6xl mx-auto px-4 py-6 md:py-8">
+        <!-- Mobile: horizontal scroll -->
+        <div class="flex gap-2 md:gap-3 overflow-x-auto scrollbar-hide pb-4 md:flex-wrap md:justify-center md:pb-0 px-2 md:px-0">
+            <button onclick="filterMenu('all', this)" class="category-btn active flex-shrink-0 bg-orange-600 text-white px-4 md:px-6 py-2.5 rounded-full font-medium text-sm md:text-base shadow-md">
+                <i class="fas fa-th-large mr-1 md:mr-2"></i>Semua
+            </button>
+            <button onclick="filterMenu('rice', this)" class="category-btn flex-shrink-0 bg-white px-4 md:px-6 py-2.5 rounded-full font-medium text-gray-700 hover:bg-orange-50 shadow-md text-sm md:text-base">
+                <i class="fas fa-utensils mr-1 md:mr-2"></i>🍚 Nasi
+            </button>
+            <button onclick="filterMenu('noodles', this)" class="category-btn flex-shrink-0 bg-white px-4 md:px-6 py-2.5 rounded-full font-medium text-gray-700 hover:bg-orange-50 shadow-md text-sm md:text-base">
+                <i class="fas fa-utensils mr-1 md:mr-2"></i>🍜 Mie
+            </button>
+            <button onclick="filterMenu('drinks', this)" class="category-btn flex-shrink-0 bg-white px-4 md:px-6 py-2.5 rounded-full font-medium text-gray-700 hover:bg-orange-50 shadow-md text-sm md:text-base">
+                <i class="fas fa-glass-water mr-1 md:mr-2"></i>🥤 Minuman
+            </button>
+        </div>
+    </div>
+
+    <!-- Menu Grid -->
+    <div class="max-w-6xl mx-auto px-4 pb-16">
+        
+        <!-- Menu Nasi -->
+        <div id="rice-section" class="fade-effect">
+            <h2 class="text-xl md:text-2xl font-bold text-primary-dark mb-4 md:mb-6 mt-2 md:mt-4 flex items-center gap-2 md:gap-3 font-heading">
+                <span class="bg-orange-500 w-1 h-6 md:h-8 rounded-full"></span>
+                🍚 Menu Nasi & Lauk
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+                
+                <!-- Nasi Ayam Bakar -->
+                <div class="food-card rounded-2xl overflow-hidden shadow-md group border border-gray-100">
+                    <div class="h-44 md:h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1627308595171-d1b5d6719e6c?w=400&h=300&fit=crop" 
+                             alt="Nasi Ayam Bakar" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                             onerror="this.src='https://images.pexels.com/photos/699953/pexels-photo-699953.jpeg?w=400&h=300&fit=crop'">
+                        <button onclick="orderViaWA('Nasi Ayam Bakar')" class="absolute top-3 right-3 bg-white/80 hover:bg-white p-2 rounded-full transition btn-hover shadow-md">
+                            <i class="fas fa-shopping-cart text-orange-600"></i>
+                        </button>
+                        <div class="absolute top-3 left-3 bg-orange-500 text-white px-2 py-1 rounded-full text-xs font-bold">
+                            Best Seller
+                        </div>
+                    </div>
+                    <div class="p-4 md:p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-lg md:text-xl text-primary-dark font-heading">Nasi Ayam Bakar</h3>
+                            <span class="bg-orange-100 text-orange-600 font-bold px-2 md:px-3 py-1 rounded-full text-sm">Rp 25K</span>
+                        </div>
+                        <p class="text-secondary text-sm mb-3 line-clamp-2">Nasi hangat + ayam bakar bumbu kecap + lalapan + sambal terasi</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center text-xs md:text-sm text-secondary gap-2 md:gap-3">
+                                <span class="flex items-center gap-1"><i class="fas fa-star text-yellow-400"></i> 4.9</span>
+                                <span class="flex items-center gap-1"><i class="fas fa-fire text-orange-500"></i> 200+</span>
+                            </div>
+                            <button onclick="orderViaWA('Nasi Ayam Bakar')" class="btn-hover bg-orange-500 hover:bg-orange-600 text-white p-2 rounded-full">
+                                <i class="fas fa-plus text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nasi Rendang -->
+                <div class="food-card rounded-2xl overflow-hidden shadow-md group border border-gray-100">
+                    <div class="h-44 md:h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=400&h=300&fit=crop" 
+                             alt="Nasi Rendang" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                             onerror="this.src='https://images.pexels.com/photos/699953/pexels-photo-699953.jpeg?w=400&h=300&fit=crop'">
+                        <button onclick="orderViaWA('Nasi Rendang')" class="absolute top-3 right-3 bg-white/80 hover:bg-white p-2 rounded-full transition btn-hover shadow-md">
+                            <i class="fas fa-shopping-cart text-orange-600"></i>
+                        </button>
+                    </div>
+                    <div class="p-4 md:p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-lg md:text-xl text-primary-dark font-heading">Nasi Rendang</h3>
+                            <span class="bg-orange-100 text-orange-600 font-bold px-2 md:px-3 py-1 rounded-full text-sm">Rp 30K</span>
+                        </div>
+                        <p class="text-secondary text-sm mb-3 line-clamp-2">Nasi + rendang daging empuk + kuah santan + kerupuk</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center text-xs md:text-sm text-secondary gap-2 md:gap-3">
+                                <span class="flex items-center gap-1"><i class="fas fa-star text-yellow-400"></i> 5.0</span>
+                                <span class="flex items-center gap-1"><i class="fas fa-fire text-orange-500"></i> 150+</span>
+                            </div>
+                            <button onclick="orderViaWA('Nasi Rendang')" class="btn-hover bg-orange-500 hover:bg-orange-600 text-white p-2 rounded-full">
+                                <i class="fas fa-plus text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nasi Goreng Spesial -->
+                <div class="food-card rounded-2xl overflow-hidden shadow-md group border border-gray-100">
+                    <div class="h-44 md:h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=400&h=300&fit=crop" 
+                             alt="Nasi Goreng" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                             onerror="this.src='https://images.pexels.com/photos/699953/pexels-photo-699953.jpeg?w=400&h=300&fit=crop'">
+                        <button onclick="orderViaWA('Nasi Goreng Spesial')" class="absolute top-3 right-3 bg-white/80 hover:bg-white p-2 rounded-full transition btn-hover shadow-md">
+                            <i class="fas fa-shopping-cart text-orange-600"></i>
+                        </button>
+                    </div>
+                    <div class="p-4 md:p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-lg md:text-xl text-primary-dark font-heading">Nasi Goreng Spesial</h3>
+                            <span class="bg-orange-100 text-orange-600 font-bold px-2 md:px-3 py-1 rounded-full text-sm">Rp 22K</span>
+                        </div>
+                        <p class="text-secondary text-sm mb-3 line-clamp-2">Nasi goreng + telur ceplok + suwiran ayam + krupuk</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center text-xs md:text-sm text-secondary gap-2 md:gap-3">
+                                <span class="flex items-center gap-1"><i class="fas fa-star text-yellow-400"></i> 4.8</span>
+                                <span class="flex items-center gap-1"><i class="fas fa-fire text-orange-500"></i> 300+</span>
+                            </div>
+                            <button onclick="orderViaWA('Nasi Goreng Spesial')" class="btn-hover bg-orange-500 hover:bg-orange-600 text-white p-2 rounded-full">
+                                <i class="fas fa-plus text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mie -->
+        <div id="noodles-section" class="fade-effect">
+            <h2 class="text-xl md:text-2xl font-bold text-primary-dark mb-4 md:mb-6 mt-8 md:mt-12 flex items-center gap-2 md:gap-3 font-heading">
+                <span class="bg-orange-500 w-1 h-6 md:h-8 rounded-full"></span>
+                🍜 Mie & Kuah Segar
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+                
+                <!-- Mie Ayam Special -->
+                <div class="food-card rounded-2xl overflow-hidden shadow-md group border border-gray-100">
+                    <div class="h-44 md:h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=400&h=300&fit=crop" 
+                             alt="Mie Ayam" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                             onerror="this.src='https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?w=400&h=300&fit=crop'">
+                        <button onclick="orderViaWA('Mie Ayam Special')" class="absolute top-3 right-3 bg-white/80 hover:bg-white p-2 rounded-full transition btn-hover shadow-md">
+                            <i class="fas fa-shopping-cart text-orange-600"></i>
+                        </button>
+                    </div>
+                    <div class="p-4 md:p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-lg md:text-xl text-primary-dark font-heading">Mie Ayam Special</h3>
+                            <span class="bg-orange-100 text-orange-600 font-bold px-2 md:px-3 py-1 rounded-full text-sm">Rp 18K</span>
+                        </div>
+                        <p class="text-secondary text-sm mb-3 line-clamp-2">Mie kenyal + ayam cincang + pangsit rebus + kuah kaldu</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center text-xs md:text-sm text-secondary gap-2 md:gap-3">
+                                <span class="flex items-center gap-1"><i class="fas fa-star text-yellow-400"></i> 4.9</span>
+                                <span class="flex items-center gap-1"><i class="fas fa-fire text-orange-500"></i> 180+</span>
+                            </div>
+                            <button onclick="orderViaWA('Mie Ayam Special')" class="btn-hover bg-orange-500 hover:bg-orange-600 text-white p-2 rounded-full">
+                                <i class="fas fa-plus text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bakso Urat -->
+                <div class="food-card rounded-2xl overflow-hidden shadow-md group border border-gray-100">
+                    <div class="h-44 md:h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&h=300&fit=crop" 
+                             alt="Bakso" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                             onerror="this.src='https://images.pexels.com/photos/699953/pexels-photo-699953.jpeg?w=400&h=300&fit=crop'">
+                        <button onclick="orderViaWA('Bakso Urat')" class="absolute top-3 right-3 bg-white/80 hover:bg-white p-2 rounded-full transition btn-hover shadow-md">
+                            <i class="fas fa-shopping-cart text-orange-600"></i>
+                        </button>
+                    </div>
+                    <div class="p-4 md:p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-lg md:text-xl text-primary-dark font-heading">Bakso Urat</h3>
+                            <span class="bg-orange-100 text-orange-600 font-bold px-2 md:px-3 py-1 rounded-full text-sm">Rp 20K</span>
+                        </div>
+                        <p class="text-secondary text-sm mb-3 line-clamp-2">Bakso sapi urat + mie kuning + bihun + pangsit</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center text-xs md:text-sm text-secondary gap-2 md:gap-3">
+                                <span class="flex items-center gap-1"><i class="fas fa-star text-yellow-400"></i> 4.9</span>
+                                <span class="flex items-center gap-1"><i class="fas fa-fire text-orange-500"></i> 220+</span>
+                            </div>
+                            <button onclick="orderViaWA('Bakso Urat')" class="btn-hover bg-orange-500 hover:bg-orange-600 text-white p-2 rounded-full">
+                                <i class="fas fa-plus text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Soto Ayam -->
+                <div class="food-card rounded-2xl overflow-hidden shadow-md group border border-gray-100">
+                    <div class="h-44 md:h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?w=400&h=300&fit=crop" 
+                             alt="Soto Ayam" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                             onerror="this.src='https://images.pexels.com/photos/699953/pexels-photo-699953.jpeg?w=400&h=300&fit=crop'">
+                        <button onclick="orderViaWA('Soto Ayam')" class="absolute top-3 right-3 bg-white/80 hover:bg-white p-2 rounded-full transition btn-hover shadow-md">
+                            <i class="fas fa-shopping-cart text-orange-600"></i>
+                        </button>
+                    </div>
+                    <div class="p-4 md:p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-lg md:text-xl text-primary-dark font-heading">Soto Ayam</h3>
+                            <span class="bg-orange-100 text-orange-600 font-bold px-2 md:px-3 py-1 rounded-full text-sm">Rp 18K</span>
+                        </div>
+                        <p class="text-secondary text-sm mb-3 line-clamp-2">Kuah kuning + suwiran ayam + telur rebus + kerupuk</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center text-xs md:text-sm text-secondary gap-2 md:gap-3">
+                                <span class="flex items-center gap-1"><i class="fas fa-star text-yellow-400"></i> 4.7</span>
+                                <span class="flex items-center gap-1"><i class="fas fa-fire text-orange-500"></i> 120+</span>
+                            </div>
+                            <button onclick="orderViaWA('Soto Ayam')" class="btn-hover bg-orange-500 hover:bg-orange-600 text-white p-2 rounded-full">
+                                <i class="fas fa-plus text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Minuman -->
+        <div id="drinks-section" class="fade-effect">
+            <h2 class="text-xl md:text-2xl font-bold text-primary-dark mb-4 md:mb-6 mt-8 md:mt-12 flex items-center gap-2 md:gap-3 font-heading">
+                <span class="bg-orange-500 w-1 h-6 md:h-8 rounded-full"></span>
+                🥤 Minuman Segar
+            </h2>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-6 max-w-3xl mx-auto">
+                
+                <!-- Es Teh Manis - Gelas plastik biasa -->
+                <div class="food-card rounded-2xl overflow-hidden shadow-md group border border-gray-100">
+                    <div class="h-36 md:h-44 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1499638673689-79a0b5115d87?w=400&h=300&fit=crop" 
+                             alt="Es Teh Manis" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                             onerror="this.src='https://images.pexels.com/photos/3993328/pexels-photo-3993328.jpeg?w=400&h=300&fit=crop'">
+                        <button onclick="orderViaWA('Es Teh Manis')" class="absolute top-2 right-2 bg-white/80 hover:bg-white p-1.5 rounded-full transition btn-hover shadow-md">
+                            <i class="fas fa-plus text-orange-600 text-sm"></i>
+                        </button>
+                    </div>
+                    <div class="p-3 md:p-4 text-center">
+                        <h3 class="font-bold text-primary-dark font-heading text-sm md:text-base">Es Teh Manis</h3>
+                        <p class="text-orange-600 font-bold text-lg md:text-xl mt-1">Rp 4K</p>
+                    </div>
+                </div>
+
+                <!-- Es Jeruk - Gelas plastik dengan es batu -->
+                <div class="food-card rounded-2xl overflow-hidden shadow-md group border border-gray-100">
+                    <div class="h-36 md:h-44 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1619699442387-889962fef46b?w=400&h=300&fit=crop" 
+                             alt="Es Jeruk" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                             onerror="this.src='https://images.pexels.com/photos/338713/pexels-photo-338713.jpeg?w=400&h=300&fit=crop'">
+                        <button onclick="orderViaWA('Es Jeruk')" class="absolute top-2 right-2 bg-white/80 hover:bg-white p-1.5 rounded-full transition btn-hover shadow-md">
+                            <i class="fas fa-plus text-orange-600 text-sm"></i>
+                        </button>
+                    </div>
+                    <div class="p-3 md:p-4 text-center">
+                        <h3 class="font-bold text-primary-dark font-heading text-sm md:text-base">Es Jeruk</h3>
+                        <p class="text-orange-600 font-bold text-lg md:text-xl mt-1">Rp 5K</p>
+                    </div>
+                </div>
+
+                <!-- Kopi Susu - Pakai cangkir kopi biasa -->
+                <div class="food-card rounded-2xl overflow-hidden shadow-md group border border-gray-100">
+                    <div class="h-36 md:h-44 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=400&h=300&fit=crop" 
+                             alt="Kopi Susu" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                             onerror="this.src='https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg?w=400&h=300&fit=crop'">
+                        <button onclick="orderViaWA('Kopi Susu')" class="absolute top-2 right-2 bg-white/80 hover:bg-white p-1.5 rounded-full transition btn-hover shadow-md">
+                            <i class="fas fa-plus text-orange-600 text-sm"></i>
+                        </button>
+                    </div>
+                    <div class="p-3 md:p-4 text-center">
+                        <h3 class="font-bold text-primary-dark font-heading text-sm md:text-base">Kopi Susu</h3>
+                        <p class="text-orange-600 font-bold text-lg md:text-xl mt-1">Rp 6K</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="bg-gradient-to-r from-orange-500 to-orange-600 text-white py-12 md:py-16 relative overflow-hidden">
+        <!-- Decorative circles -->
+        <div class="absolute -left-10 -top-10 w-32 h-32 md:w-40 md:h-40 bg-white/10 rounded-full"></div>
+        <div class="absolute -right-10 -bottom-10 w-48 h-48 md:w-60 md:h-60 bg-white/10 rounded-full"></div>
+        <div class="absolute right-1/4 top-1/4 w-16 h-16 md:w-20 md:h-20 bg-white/10 rounded-full hidden sm:block"></div>
+        
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+            <h3 class="text-2xl md:text-3xl lg:text-4xl font-bold mb-3 md:mb-4 font-heading">🛵 Mau Pesan Sekarang?</h3>
+            <p class="text-lg md:text-xl text-orange-100 mb-6 md:mb-8">Kami antar makanan ke lokasi Anda dengan cepat!</p>
+            
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-3 md:gap-4 mb-6 md:mb-8">
+                <a href="https://wa.me/6285604870214?text=Halo%20Warung%20Sederhana,%20saya%20ingin%20memesan" 
+                   target="_blank"
+                   class="btn-hover inline-flex items-center gap-3 bg-white text-orange-600 px-6 md:px-8 py-3 md:py-4 rounded-full font-bold shadow-lg hover:shadow-xl w-full sm:w-auto justify-center">
+                    <i class="fab fa-whatsapp text-xl md:text-2xl"></i>
+                    <div class="text-left">
+                        <div class="text-xs font-normal">Order via</div>
+                        <div class="text-lg">WhatsApp</div>
+                    </div>
+                </a>
+                
+                <div class="flex flex-row sm:flex-col gap-2 md:gap-3 w-full sm:w-auto">
+                    <div class="bg-white/20 px-4 md:px-6 py-2 md:py-3 rounded-full font-medium text-sm md:text-base">
+                        <i class="fas fa-motorcycle mr-1 md:mr-2"></i>GoFood
+                    </div>
+                    <div class="bg-white/20 px-4 md:px-6 py-2 md:py-3 rounded-full font-medium text-sm md:text-base">
+                        <i class="fas fa-motorcycle mr-1 md:mr-2"></i>GrabFood
+                    </div>
+                </div>
+            </div>
+            
+            <p class="text-xs md:text-sm text-orange-200">*Harga sudah termasuk pajak • Gratis ongkir untuk area sekitar</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="bg-gray-900 text-gray-400 py-6 md:py-8">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="text-center md:text-left order-2 md:order-1">
+                    <h4 class="text-white font-bold text-lg mb-1 md:mb-2">🍚 Warung Sederhana</h4>
+                    <p class="text-xs md:text-sm">Masakan rumahan favorit Anda sejak 2015</p>
+                </div>
+                <div class="flex gap-4 md:gap-6 text-xs md:text-sm order-1 md:order-2">
+                    <a href="#" class="hover:text-orange-400 transition"><i class="fab fa-instagram mr-1"></i> Instagram</a>
+                    <a href="#" class="hover:text-orange-400 transition"><i class="fab fa-facebook mr-1"></i> Facebook</a>
+                    <a href="#" class="hover:text-orange-400 transition"><i class="fab fa-tiktok mr-1"></i> TikTok</a>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-4 md:mt-6 pt-4 md:pt-6 text-center text-xs md:text-sm">
+                <p>© 2024 Warung Sederhana. Enak, Murah, Halal. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/6285604870214?text=Halo%20Warung%20Sederhana,%20saya%20ingin%20memesan" 
+       target="_blank"
+       class="fixed bottom-6 right-6 bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-lg hover:shadow-xl transition z-50 btn-hover">
+        <i class="fab fa-whatsapp text-2xl"></i>
+    </a>
+
+    <!-- JavaScript -->
+    <script>
+        // Category filter function
+        function filterMenu(category, element) {
+            // Update active button
+            const buttons = document.querySelectorAll('.category-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            element.classList.add('active');
+            
+            // Show/hide sections
+            const riceSection = document.getElementById('rice-section');
+            const noodlesSection = document.getElementById('noodles-section');
+            const drinksSection = document.getElementById('drinks-section');
+            
+            if (category === 'all') {
+                riceSection.style.display = 'block';
+                noodlesSection.style.display = 'block';
+                drinksSection.style.display = 'block';
+            } else if (category === 'rice') {
+                riceSection.style.display = 'block';
+                noodlesSection.style.display = 'none';
+                drinksSection.style.display = 'none';
+            } else if (category === 'noodles') {
+                riceSection.style.display = 'none';
+                noodlesSection.style.display = 'block';
+                drinksSection.style.display = 'none';
+            } else if (category === 'drinks') {
+                riceSection.style.display = 'none';
+                noodlesSection.style.display = 'none';
+                drinksSection.style.display = 'block';
+            }
+            
+            // Add fade effect
+            const sections = [riceSection, noodlesSection, drinksSection];
+            sections.forEach(section => {
+                if (section.style.display !== 'none') {
+                    section.classList.remove('fade-effect');
+                    void section.offsetWidth;
+                    section.classList.add('fade-effect');
+                }
+            });
+            
+            // Scroll to menu section
+            document.querySelector('.max-w-6xl').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // WhatsApp order function
+        function orderViaWA(itemName) {
+            const message = `Halo Warung Sederhana, saya ingin memesan:\n\n*${itemName}*\n\nMohon konfirmasi ketersediaan. Terima kasih!`;
+            const waLink = `https://wa.me/6285604870214?text=${encodeURIComponent(message)}`;
+            window.open(waLink, '_blank');
+        }
+    </script>
+
+</body>
+</html>
